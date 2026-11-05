@@ -2,7 +2,7 @@ import pygame
 import sys
 # Make sure to keep your font imports if you have a separate file
 from golffonts import * 
-
+from utilites import *
 
 pygame.init()
 pygame.mixer.init() 
@@ -20,7 +20,7 @@ running = True
 
 while running:
 
-    screen.fill((117, 182, 80)) 
+    screen.fill(green) 
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -53,12 +53,12 @@ while game_start:
             pygame.quit()
             sys.exit()
 
-    text = myfontstart.render('Game', True, (0, 0, 0))
-    screen.fill((75, 255, 75))
+    text = fontgolf.render('Game', True, (0, 0, 0))
     text_rect = text.get_rect()
-    text_rect.center = (50, 50)
+    text_rect.center = (0, 0)
     screen.blit(text, text_rect)
     
+    screen.fill(green)
    
     pygame.display.flip()
     clock.tick(60)

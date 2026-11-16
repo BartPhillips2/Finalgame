@@ -1,8 +1,8 @@
 import pygame
 import sys
-# Make sure to keep your font imports if you have a separate file
 from golffonts import * 
 from utilites import *
+from ball import Ball
 
 pygame.init()
 pygame.mixer.init() 
@@ -16,8 +16,13 @@ golf_start_sound = pygame.mixer.Sound('freesound_community-minigolf-putt-right-i
 game_start = False
 game_play = False
 running = True
+is_dragging = False
+drag_start_pos = (0, 0)
+ball = Ball()
 
-
+# =-=-=-=-=-=-=-=-=-=-=-=-=
+#     START SCREEN
+# =-=-=--==--==-=-==-=-=-=-
 while running:
 
     screen.fill(green) 
@@ -46,19 +51,25 @@ while running:
     pygame.display.flip()
     clock.tick(60)
     
-while game_start:
     
+    
+    
+#          GAME SCREEN
+
+while game_start:
+    screen.fill(green)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
+        ball.handle_event(event)
+    ball.update()
 
-    text = fontgolf.render('Game', True, (0, 0, 0))
-    text_rect = text.get_rect()
-    text_rect.center = (0, 0)
-    screen.blit(text, text_rect)
-    
+
+
     screen.fill(green)
-   
+    screen.blit(ball.image, ball.rect)
+    
     pygame.display.flip()
     clock.tick(60)

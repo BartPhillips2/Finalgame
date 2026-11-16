@@ -3,22 +3,22 @@ import math
 
 #golf ball w:18 h:20 x:1376 y:768
 
-tilemap_image = pygame.image.load('Gemini_Generated_image_d0n0gxd0n0gxd0n0 (1).jpg')
-golfball = (1096, 713, 20, 20)
+
 golfclub = (1275, 547 , 74, 94)
 
 class Ball(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
+        tilemap_image = pygame.image.load('Gemini_Generated_image_d0n0gxd0n0gxd0n0 (1).jpg')
+        golfball = (2194, 1429, 20, 20)
         self.image = pygame.Surface((20, 20), pygame.SRCALPHA)
-        self.image.blit(tilemap_image, (0, 0),golfball)
+        pygame.draw.circle(self.image, (255,255,255),(10,10),10)
         self.rect = self.image.get_rect()
         self.x = 460
         self.y = 550
-        
         self.vx = 0
         self.vy = 0
-        self.friction = 0.9
+        self.friction = 0.95
         self.is_dragging = False
         self.drag_start = (0, 0)
         

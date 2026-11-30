@@ -3,6 +3,7 @@ import sys
 from golffonts import * 
 from utilites import *
 from ball import Ball
+from hole import Hole
 
 pygame.init()
 pygame.mixer.init() 
@@ -13,12 +14,25 @@ clock = pygame.time.Clock()
 
 golf_start_sound = pygame.mixer.Sound('freesound_community-minigolf-putt-right-into-the-hole-96699.mp3')
 
+grass_tile = pygame.Surface((40, 40))
+grass_tile.fill((34, 160, 34))
+
 game_start = False
 game_play = False
 running = True
 is_dragging = False
+hole_finish = False
 drag_start_pos = (0, 0)
 ball = Ball()
+hole = Hole()
+
+
+hole_positions = [(460, 150), (150, 150), (780, 200)]
+level = 0
+hole.rect.center = hole_positions[level]
+
+start_ticks = 0
+final_ticks = 0
 
 # =-=-=-=-=-=-=-=-=-=-=-=-=
 #     START SCREEN
@@ -33,7 +47,6 @@ while running:
             sys.exit() 
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            golf_start_sound.play() 
             
             running = False 
             game_start = True 
@@ -63,13 +76,74 @@ while game_start:
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+            ball.x, ball.y = 400, 500 #reset position with penalty
+            ball.vx, ball.vy = 0, 0
+            ball.strokes += 1
         ball.handle_event(event)
+        
     ball.update()
-
-
+    
+    seconds = (pygame.time.get_ticks() - start_ticks) //1000
+    
+    if ball.rect.colliderect(hole.rect.scale_by(0.5, 0.5)):
+        golf_start_sound.play()
+        level += 1
+        if level < len(hole_positions):
+            ball.x = 400
+            ball.y = 500
+            ball.vx = 0
+            ball.vy = 0
+            hole.rect.center = hole_positions[level]
+        else:
+            final_time = seconds
+            game_start = False
+            hole_finish = True
+    
 
     screen.fill(green)
-    screen.blit(ball.image, ball.rect)
+    for x in range(0, 920, 40):
+        for y in range(0, 640, 40):
+            screen.blit(grass_tile, (x, y))
+
     
+    
+    
+    screen.blit(hole.image, hole.rect)
+
+    if not hole_finish:
+        screen.blit(ball.image, ball.rect)
+    
+    display = fontgolf.render(f'Hole: {level + 1}/3   Strokes: {ball.strokes}   Time: {seconds}s', True, (0, 0, 0))
+    screen.blit(display, (20, 20))
+    
+    
+    pygame.display.flip()
+    clock.tick(60)
+
+    
+while hole_finish:
+    screen.fill(green) 
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit() 
+
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running = False
+            
+    text = myfontgolf.render('Course complete', True, (0, 0, 0))
+    text_rect = text.get_rect()
+    text_rect.center = (460, 320)
+    screen.blit(text, text_rect)
+
+    text = fontgolf.render(f'Strokes:{ball.strokes} Time:{final_time}', True, (0, 0, 0))
+    text_rect = text.get_rect()
+    text_rect.center = (460, 500)
+    screen.blit(text, text_rect)
+    
+
+
     pygame.display.flip()
     clock.tick(60)

@@ -8,14 +8,19 @@ from hole import Hole
 pygame.init()
 pygame.mixer.init() 
 
+pygame.mixer.music.load('GolfTournament.mp3')
+pygame.mixer.music.set_volume(0.5) # turns down music so doesnt overpower putt sound
+pygame.mixer.music.play()
+
+
 screen = pygame.display.set_mode((920, 640))
 
 clock = pygame.time.Clock() 
 
 golf_start_sound = pygame.mixer.Sound('freesound_community-minigolf-putt-right-into-the-hole-96699.mp3')
 
-grass_tile = pygame.Surface((40, 40))
-grass_tile.fill((34, 160, 34))
+tile_green2 = pygame.Surface((40, 40))
+tile_green2.fill(green2)
 
 game_start = False
 game_play = False
@@ -47,9 +52,9 @@ while running:
             sys.exit() 
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            
-            running = False 
-            game_start = True 
+            running = False
+            game_start = True
+
 
     text = myfontgolf.render('Golf Game', True, (0, 0, 0))
     text_rect = text.get_rect()
@@ -77,8 +82,11 @@ while game_start:
             pygame.quit()
             sys.exit()
         if event.type == pygame.KEYDOWN and event.key == pygame.K_r:
-            ball.x, ball.y = 400, 500 #reset position with penalty
-            ball.vx, ball.vy = 0, 0
+            ball.x = 400
+            ball.y = 500 #reset position with penalty
+            ball.vx = 0
+            ball.vy = 0
+            ball.rect.center = (400, 500)
             ball.strokes += 1
         ball.handle_event(event)
         
@@ -100,11 +108,13 @@ while game_start:
             game_start = False
             hole_finish = True
     
-
     screen.fill(green)
+    flip = False
     for x in range(0, 920, 40):
         for y in range(0, 640, 40):
-            screen.blit(grass_tile, (x, y))
+            if flip:
+                screen.blit(tile_green2, (x, y))
+            flip = not flip
 
     
     

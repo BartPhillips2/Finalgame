@@ -9,7 +9,7 @@ pygame.init()
 pygame.mixer.init() 
 
 pygame.mixer.music.load('GolfTournament.mp3')
-pygame.mixer.music.set_volume(0.5) # turns down music so doesnt overpower putt sound
+pygame.mixer.music.set_volume(0.7) # turns down music so doesnt overpower putt sound
 pygame.mixer.music.play()
 
 
